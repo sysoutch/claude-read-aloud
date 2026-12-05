@@ -1,0 +1,10 @@
+{
+  "name": "read-aloud",
+  "version": "1.0.0",
+  "description": "Reads Claude's replies aloud as they stream in, with natural offline (Piper) and online (Microsoft Edge) voices. Windows only.",
+  "author": { "name": "sysoutch", "url": "https://github.com/sysoutch" },
+  "repository": "https://github.com/sysoutch/claude-read-aloud",
+  "license": "MIT",
+  "keywords": ["tts", "text-to-speech", "voice", "accessibility", "windows"],
+  "types": "./types/index.d.ts"
+}

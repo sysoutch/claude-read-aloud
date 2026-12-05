@@ -1,0 +1,13 @@
+{
+  "name": "claude-read-aloud",
+  "description": "Read Aloud: Claude's replies spoken as they stream in, with natural offline and online voices (Windows).",
+  "owner": {
+    "name": "sysoutch"
+  },
+  "plugins": [
+    {
+      "name": "read-aloud",
+      "source": "./"
+    }
+  ]
+}
