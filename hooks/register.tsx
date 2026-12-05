@@ -14,6 +14,7 @@ type Voice = { id: string; label: string }
 let paths: Paths | null = null
 let voices: Voice[] = []
 let voice = ''
+let speed = 1
 let setup: 'idle' | 'running' | 'failed' = 'idle'
 
 const ON = { plugin: 'read-aloud', key: 'on' } as const
@@ -65,7 +66,11 @@ async function exists($: EngineInterface, path: string) {
 async function loadVoices($: EngineInterface) {
   const p = await where($)
   try { voices = JSON.parse(await $.fs.read(p.list)) } catch { voices = [] }
-  try { voice = JSON.parse(await $.fs.read(p.config)).voice ?? '' } catch { voice = '' }
+  try {
+    const c = JSON.parse(await $.fs.read(p.config))
+    voice = c.voice ?? ''
+    speed = Number(c.speed) || 1
+  } catch { voice = '' }
   if (!voice && voices.length) voice = voices[0]?.id ?? ""
 }
 
@@ -78,6 +83,17 @@ async function pickVoice($: EngineInterface, step: number) {
   let config: Record<string, unknown> = {}
   try { config = JSON.parse(await $.fs.read(p.config)) } catch {}
   await $.fs.write(p.config, JSON.stringify({ ...config, voice }, null, 1))
+  $.ui.invalidate('ui.render')
+}
+
+// Speed in steps of 0.1, from 0.5 to 2.5; the speaker reads it for each sentence.
+async function setSpeed($: EngineInterface, step: number) {
+  await loadVoices($)
+  speed = Math.min(2.5, Math.max(0.5, Math.round((speed + step) * 10) / 10))
+  const p = await where($)
+  let config: Record<string, unknown> = {}
+  try { config = JSON.parse(await $.fs.read(p.config)) } catch {}
+  await $.fs.write(p.config, JSON.stringify({ ...config, voice, speed }, null, 1))
   $.ui.invalidate('ui.render')
 }
 
@@ -233,6 +249,10 @@ export const register: Register = on => {
         <Button key="prev" label="<" onPress={() => pickVoice($, -1)} />
         <Text> {label} </Text>
         <Button key="next" label=">" onPress={() => pickVoice($, 1)} />
+        <Text dimColor>  Speed: </Text>
+        <Button key="slower" label="-" onPress={() => setSpeed($, -0.1)} />
+        <Text> {speed.toFixed(1)}x </Text>
+        <Button key="faster" label="+" onPress={() => setSpeed($, 0.1)} />
         <Text> </Text>
         <Button
           key="all"

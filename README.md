@@ -9,6 +9,7 @@ Read Aloud is a Claude Code mod that reads Claude's replies aloud while they str
   - **Turn on / Turn off**: read-aloud for this session.
   - **Stop**: cuts off what is being read; it stays quiet until your next message.
   - **Voice < >**: steps through the voices.
+  - **Speed - +**: slower or faster, from 0.5x to 2.5x in steps of 0.1.
   - **New sessions: on/off**: whether new sessions start with it on.
 - **Typed commands**, which never reach Claude: `tts on`, `tts off`, `tts all`, `tts none`, `tts stop` (or `shh`).
 - **One voice at a time.** One speaker serves every session on the computer and finishes one session's reply before moving on to the next.
